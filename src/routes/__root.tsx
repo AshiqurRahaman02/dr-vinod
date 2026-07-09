@@ -77,16 +77,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dr. Rakesh Godara — Senior Pulmonologist & Critical Care Specialist, Jaipur" },
+      { title: "Dr. Akhil Bansal — Pulmonologist & Respiratory & Sleep Medicine Specialist, Jaipur" },
       {
         name: "description",
         content:
-          "Dr. Rakesh Godara — MD Respiratory Medicine, FNB Critical Care, EDRM (Europe). 17+ years of expertise in Interventional Pulmonology, Bronchoscopy & Critical Care at CK Birla Hospitals | RBH, Jaipur.",
+          "Dr. Akhil Bansal — MBBS, MD Respiratory Medicine with intensive care training. 14+ years of expertise in pulmonology, bronchoscopy, sleep studies & critical care at Dr Akhil Bansal Clinic and Metro MAS Hospital, Jaipur.",
       },
-      { name: "author", content: "Dr. Rakesh Godara" },
+      { name: "author", content: "Dr. Akhil Bansal" },
       {
         property: "og:title",
-        content: "Dr. Rakesh Godara — Senior Pulmonologist & Critical Care Specialist, Jaipur",
+        content:
+          "Dr. Akhil Bansal — Pulmonologist & Respiratory & Sleep Medicine Specialist, Jaipur",
       },
       {
         property: "og:description",
@@ -97,22 +98,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "Dr. Rakesh Godara — Senior Pulmonologist & Critical Care Specialist, Jaipur",
+        content:
+          "Dr. Akhil Bansal — Pulmonologist & Respiratory & Sleep Medicine Specialist, Jaipur",
       },
       {
         name: "description",
         content:
-          "Dr. Rakesh Godara — MD Respiratory Medicine, FNB Critical Care, EDRM (Europe). 17+ years of expertise in Interventional Pulmonology, Bronchoscopy & Critical Care at CK Birla Hospitals | RBH, Jaipur.",
+          "Dr. Akhil Bansal — MBBS, MD Respiratory Medicine with intensive care training. 14+ years of expertise in pulmonology, bronchoscopy, sleep studies & critical care at Dr Akhil Bansal Clinic and Metro MAS Hospital, Jaipur.",
       },
       {
         property: "og:description",
         content:
-          "Dr. Rakesh Godara — MD Respiratory Medicine, FNB Critical Care, EDRM (Europe). 17+ years of expertise in Interventional Pulmonology, Bronchoscopy & Critical Care at CK Birla Hospitals | RBH, Jaipur.",
+          "Dr. Akhil Bansal — MBBS, MD Respiratory Medicine with intensive care training. 14+ years of expertise in pulmonology, bronchoscopy, sleep studies & critical care at Dr Akhil Bansal Clinic and Metro MAS Hospital, Jaipur.",
       },
       {
         name: "twitter:description",
         content:
-          "Dr. Rakesh Godara — MD Respiratory Medicine, FNB Critical Care, EDRM (Europe). 17+ years of expertise in Interventional Pulmonology, Bronchoscopy & Critical Care at CK Birla Hospitals | RBH, Jaipur.",
+          "Dr. Akhil Bansal — MBBS, MD Respiratory Medicine with intensive care training. 14+ years of expertise in pulmonology, bronchoscopy, sleep studies & critical care at Dr Akhil Bansal Clinic and Metro MAS Hospital, Jaipur.",
       },
       {
         property: "og:image",

@@ -14,23 +14,15 @@ import {
 
 const CONCERNS = [
   "Asthma or Wheezing Care",
-  "Sleep Apnea & Snoring Study",
+  "Sleep Studies & Snoring (OSA)",
   "Chronic Cough & Allergy",
   "COPD & Breathlessness Recovery",
-  "Interventional Biopsy / EBUS Consultation",
+  "Bronchoscopy / PFT Consultation",
   "General Chest / Lung Consultation",
 ];
 
-// Clinic hours: Mon–Sat 11 AM – 3 PM
-const WEEKDAY_SLOTS = [
-  "10:00 AM",
-  "11:00 AM",
-  "12:00 PM",
-  "01:00 PM",
-  "02:00 PM",
-  "03:00 PM",
-  "04:00 PM",
-];
+// Clinic hours: Mon–Sat 1–2 PM & 5–6 PM
+const WEEKDAY_SLOTS = ["01:00 PM", "02:00 PM", "05:00 PM", "06:00 PM"];
 const SUNDAY_SLOTS: string[] = [];
 
 const WA_NUMBER = "917030067700";
@@ -116,7 +108,7 @@ export function BookingForm({ onDone }: { onDone?: () => void }) {
   const onSubmit = (v: BookingValues) => {
     const day = fmtDay(currentDay);
     const msg =
-      `Hello Dr. Godara's team,%0A%0AI'd like to book an OPD consultation at *Advance Pulmo Care*.%0A%0A` +
+      `Hello Dr. Akhil Bansal's team,%0A%0AI'd like to book an OPD consultation at *Dr Akhil Bansal Clinic*.%0A%0A` +
       `*Name:* ${encodeURIComponent(v.name)}%0A` +
       `*Mobile:* ${encodeURIComponent(v.mobile)}%0A` +
       `*Concern:* ${encodeURIComponent(v.concern)}%0A` +
@@ -174,7 +166,7 @@ export function BookingForm({ onDone }: { onDone?: () => void }) {
             during clinic hours.
           </p>
           <a
-            href={`https://api.whatsapp.com/send/?phone=${WA_NUMBER}&text=Hi%2C%20I%27d%20like%20to%20book%20a%20consultation%20at%20Advance%20Pulmo%20Care.&type=phone_number`}
+            href={`https://api.whatsapp.com/send/?phone=${WA_NUMBER}&text=Hi%2C%20I%27d%20like%20to%20book%20a%20consultation%20at%20Dr%20Akhil%20Bansal%20Clinic.&type=phone_number`}
             target="_blank"
             rel="noreferrer"
             className="mt-4 inline-flex items-center gap-2 rounded-full bg-support px-5 py-2.5 text-sm font-semibold text-primary-foreground"
@@ -272,7 +264,7 @@ export function BookingForm({ onDone }: { onDone?: () => void }) {
               3. Pick Time Slot <span className="text-destructive">*</span>
               <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-muted-foreground">
                 <Clock className="h-3 w-3" />
-                Mon–Sat 11:00 AM – 3:00 PM
+                Mon–Sat 1:00 – 2:00 PM & 5:00 – 6:00 PM
               </span>
             </legend>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

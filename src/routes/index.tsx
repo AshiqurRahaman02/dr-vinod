@@ -23,21 +23,18 @@ import {
   Menu,
   X,
   CheckCircle2,
-  Linkedin,
-  Instagram,
-  Facebook,
   ExternalLink,
 } from "lucide-react";
-import doctorPortrait from "@/assets/doctor-portrait.png";
-import clinicInterior from "@/assets/clinic-interior.jpg";
-import consultation from "@/assets/consultation.png";
-import equipment from "@/assets/equipment.jpg";
-import reception from "@/assets/reception.webp";
-import waitingArea from "@/assets/waiting-area.webp";
-import heroBg from "@/assets/hero-bg.jpg";
-import gettingReady from "@/assets/getting-ready.mp4";
-import drAchievements from "@/assets/dr-achievements.webp";
-import clinicBanner from "@/assets/clinic-banner.webp";
+import doctorPortrait from "@/assets/dr-akhil-portrait.png";
+import clinicInterior from "@/assets/dr-akhil-clinic-interior.jpg";
+import consultation from "@/assets/dr-akhil-consultation.png";
+import equipment from "@/assets/dr-akhil-equipment.jpg";
+import reception from "@/assets/dr-akhil-reception.webp";
+import waitingArea from "@/assets/dr-akhil-waiting-area.webp";
+import heroBg from "@/assets/dr-akhil-hero-bg.jpg";
+import gettingReady from "@/assets/dr-akhil-clinic-video.mp4";
+import drAchievements from "@/assets/dr-akhil-achievements.webp";
+import clinicBanner from "@/assets/dr-akhil-clinic-banner.webp";
 import {
   Dialog,
   DialogContent,
@@ -57,17 +54,18 @@ const NAV = [
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Clinic", href: "#clinic" },
-  { label: "Reviews", href: "#testimonials" }
+  { label: "Reviews", href: "#testimonials" },
 ];
 
-const APC_PHONE_DISPLAY = "+91 99286 83032";
+const APC_PHONE_DISPLAY = "+91 8447 666 333";
 const APC_PHONE_TEL = "+917030067700";
-const EMERGENCY_DISPLAY = "07340054470";
+const EMERGENCY_DISPLAY = "+91 971 191 4000";
 const WHATSAPP = `https://api.whatsapp.com/send/?phone=917030067700&text=${encodeURIComponent(
-  "Hi, I'd like to book a consultation at Advance Pulmo Care with Dr. Rakesh Godara.",
+  "Hi, I'd like to book a consultation at Dr Akhil Bansal Clinic with Dr. Akhil Bansal.",
 )}&type=phone_number`;
-const RBH_PROFILE = "https://ckbirlahospitals.com/rbh/doctor/dr-rakesh-godara";
-const GOOGLE_LISTING = "https://share.google/oag7YIhuu1Pz3YgcH";
+const HOSPITAL_PROFILE = "https://metrohospitals.com/doctor/dr-akhil-bansal/";
+const GOOGLE_LISTING =
+  "https://www.google.com/maps/place/DR.+AKHIL+BANSAL+(Chest+Specialist,+Pulmonologist)/@26.8013633,75.8241315,2025m/data=!3m1!1e3!4m6!3m5!1s0x396db7475a2f0035:0x10d709dc47f3cd7!8m2!3d26.8012646!4d75.8241949!16s%2Fg%2F11fkt83h3x?entry=ttu";
 
 /* ---------------- Booking Context ---------------- */
 type BookingCtx = { open: () => void };
@@ -90,7 +88,7 @@ function BookingProvider({ children }: { children: ReactNode }) {
           <DialogHeader>
             <DialogTitle className="font-display text-2xl">Book a Consultation</DialogTitle>
             <DialogDescription>
-              Advance Pulmo Care · Jagatpura, Jaipur — with Dr. Rakesh Godara
+              Dr Akhil Bansal Clinic · Pratap Nagar, Jaipur — with Dr. Akhil Bansal
             </DialogDescription>
           </DialogHeader>
           <BookingForm onDone={() => setOpen(false)} />
@@ -151,10 +149,10 @@ function Header() {
           </div>
           <div className="leading-tight">
             <div className="font-display text-[1.05rem] font-semibold text-foreground">
-              Advance Pulmo Care{" "}
+              Dr Akhil Bansal Clinic{" "}
             </div>
             <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-              Dr. Rakesh Godara
+              Dr. Akhil Bansal
             </div>
           </div>
         </a>
@@ -236,7 +234,7 @@ function Hero() {
         <div className="animate-fade-up">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-card/70 px-4 py-1.5 text-xs font-medium text-primary shadow-soft backdrop-blur">
             <Sparkles className="h-3.5 w-3.5" />
-            Senior Consultant · CK Birla Hospitals | RBH, Jaipur{" "}
+            Consultant · Metro MAS Hospital, Jaipur{" "}
           </div>
 
           <h1 className="mt-6 font-display text-[2.6rem] font-semibold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-[4.2rem]">
@@ -248,11 +246,11 @@ function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Meet <strong className="text-foreground">Dr. Rakesh Godara</strong> — MD (Respiratory
-            Medicine), FNB Critical Care, EDRM (Europe). Founder of{" "}
-            <strong className="text-foreground">Advance Pulmo Care</strong>, Jagatpura, and Sr.
-            Consultant Pulmonologist at CK Birla Hospitals | RBH, Jaipur, with 17+ years in
-            interventional pulmonology and critical care.
+            Meet <strong className="text-foreground">Dr. Akhil Bansal</strong> — MBBS, MD
+            (Respiratory Medicine) with intensive care training. Consultant at{" "}
+            <strong className="text-foreground">Dr Akhil Bansal Clinic</strong>, Pratap Nagar, and
+            Consultant Pulmonologist at Metro MAS Hospital, Jaipur, with 14+ years in respiratory &
+            sleep medicine and critical care.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -277,8 +275,8 @@ function Hero() {
 
           <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {[
-              { icon: Award, label: "17+ Years Experience" },
-              { icon: Star, label: "4.9 ★ · 323 Google Reviews" },
+              { icon: Award, label: "14+ Years Experience" },
+              { icon: Star, label: "5.0 ★ · 413 Google Reviews" },
               { icon: HeartPulse, label: "Trusted by Patients" },
             ].map((b) => (
               <div
@@ -298,7 +296,7 @@ function Hero() {
           <div className="relative overflow-hidden rounded-[2rem] border border-border bg-card shadow-elevated">
             <img
               src={doctorPortrait}
-              alt="Dr. Rakesh Godara, Senior Pulmonologist"
+              alt="Dr. Akhil Bansal, Consultant Pulmonologist"
               width={1024}
               height={1280}
               className="h-full w-full object-cover"
@@ -306,10 +304,10 @@ function Hero() {
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-primary/85 via-primary/25 to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-background/80 p-4 backdrop-blur-xl shadow-soft">
               <div className="font-display text-lg font-semibold text-foreground">
-                Dr. Rakesh Godara
+                Dr. Akhil Bansal
               </div>
               <div className="text-xs text-muted-foreground">
-                MD · FNB (Critical Care) · EDRM (Europe)
+                MBBS · MD (Respiratory Medicine) · ICU (Fortis)
               </div>
             </div>
           </div>
@@ -319,8 +317,8 @@ function Hero() {
               <Star className="h-4 w-4 fill-current text-support" />
             </div>
             <div className="leading-tight">
-              <div className="text-sm font-semibold">4.9 ★ Rating</div>
-              <div className="text-[11px] text-muted-foreground">323 Google reviews</div>
+              <div className="text-sm font-semibold">5.0 ★ Rating</div>
+              <div className="text-[11px] text-muted-foreground">413 Google reviews</div>
             </div>
           </div>
 
@@ -332,9 +330,9 @@ function Hero() {
               <Stethoscope className="h-4 w-4" />
             </div>
             <div className="leading-tight">
-              <div className="text-sm font-semibold">Interventional Pulmonology</div>
+              <div className="text-sm font-semibold">Respiratory & Sleep Medicine</div>
               <div className="text-[11px] text-muted-foreground">
-                Bronchoscopy · EBUS · Thoracoscopy
+                Bronchoscopy · PFT · Sleep Studies
               </div>
             </div>
           </div>
@@ -363,10 +361,10 @@ function useCountUp(target: number, active: boolean, duration = 1400) {
 }
 
 const STATS = [
-  { value: 17, suffix: "+", label: "Years of Experience" },
-  { value: 323, suffix: "+", label: "Verified Google Reviews" },
-  { value: 49, suffix: "★", label: "4.9 Average Rating", divide: 10 },
-  { value: 5, suffix: "", label: "Global Qualifications" },
+  { value: 14, suffix: "+", label: "Years of Experience" },
+  { value: 413, suffix: "+", label: "Verified Google Reviews" },
+  { value: 50, suffix: "★", label: "5.0 Average Rating", divide: 10 },
+  { value: 3, suffix: "", label: "Medical Qualifications" },
 ];
 
 function TrustStats() {
@@ -422,27 +420,20 @@ function StatCard({
 
 /* ---------------- About ---------------- */
 const EDUCATION = [
-  { title: "MBBS", sub: "SPMC & PBM Hospitals, Bikaner · 2004" },
-  { title: "MD — Respiratory Medicine", sub: "SPMC & PBM Hospitals, Bikaner · 2009" },
+  { title: "MBBS", sub: "Govt Medical College, Aurangabad, Maharashtra" },
   {
-    title: "IDCCM — Indian Diploma of Critical Care Medicine",
-    sub: "Sir Ganga Ram Hospital, Delhi · 2011",
+    title: "MD — Respiratory Medicine",
+    sub: "SP Medical College & PBM Hospital, Bikaner",
   },
   {
-    title: "FNB — Critical Care Medicine",
-    sub: "Fortis Escorts Heart Institute, Okhla, Delhi · 2013",
-  },
-  {
-    title: "EDRM — European Diploma of Respiratory Medicine",
-    sub: "European Respiratory Society, Netherlands · 2015",
+    title: "Intensive Care Training",
+    sub: "Fortis Hospital, Jaipur",
   },
 ];
 
 const PREVIOUS = [
-  "Apollo Hospitals, Bangalore",
-  "Fortis Escorts Heart Institute, Amritsar",
-  "Sir Ganga Ram Hospital, Delhi",
-  "SP Medical College & PBM Group of Hospitals, Bikaner",
+  "Dept. of Pulmonary Medicine, JNU Hospital & Medical College, Jaipur",
+  "Dept. of Critical Care & Pulmonology, Fortis Escorts Hospital, Jaipur",
 ];
 
 function About() {
@@ -454,7 +445,7 @@ function About() {
           <div className="overflow-hidden rounded-[2rem] border border-border shadow-elevated">
             <img
               src={consultation}
-              alt="Dr. Rakesh Godara in consultation"
+              alt="Dr. Akhil Bansal in consultation"
               width={1280}
               height={960}
               loading="lazy"
@@ -466,9 +457,9 @@ function About() {
               Own Clinic
             </div>
             <div className="mt-1 font-display text-base font-semibold text-foreground">
-              Advance Pulmo Care
+              Dr Akhil Bansal Clinic
             </div>
-            <div className="text-xs text-muted-foreground">Jagatpura, Jaipur · 4.9 ★ (323)</div>
+            <div className="text-xs text-muted-foreground">Pratap Nagar, Jaipur · 5.0 ★ (413)</div>
           </div>
         </div>
 
@@ -478,13 +469,12 @@ function About() {
             Two decades of caring for <span className="gradient-text">every breath.</span>
           </h2>
           <p className="mt-5 text-[0.98rem] leading-relaxed text-muted-foreground">
-            Dr. Rakesh Godara is the founder of{" "}
-            <strong className="text-foreground">Advance Pulmo Care</strong>, Jagatpura — his
-            personal chest & interventional pulmonology clinic — and serves as Sr. Consultant &
-            Additional Director in Pulmonology at CK Birla Hospitals | RBH, Jaipur. He specialises
-            in interventional pulmonology, critical care and complex airway disorders, with
-            international training and a reputation built on clarity, honesty and patient-first
-            care.
+            Dr. Akhil Bansal runs{" "}
+            <strong className="text-foreground">Dr Akhil Bansal Clinic</strong>, Pratap Nagar — his
+            personal chest & respiratory clinic — and serves as Consultant in Respiratory & Sleep
+            Medicine at Metro MAS Hospital, Jaipur. He handles a wide range of respiratory
+            conditions including asthma, COPD, tuberculosis, sleep disorders and interstitial lung
+            disease, with a reputation built on clarity, honesty and patient-first care.
           </p>{" "}
           {/* Education timeline */}
           <div className="mt-10">
@@ -522,8 +512,8 @@ function About() {
               Areas of Special Interest
             </div>
             <div className="mt-2 text-sm leading-relaxed text-foreground">
-              ARDS · Bronchoscopic Management of Hemoptysis · Central Airway Obstruction ·
-              Endobronchial Ultrasound (EBUS) · Medical Thoracoscopy / Pleuroscopy
+              Snoring / OSA · Bronchoscopy · PFT (Pulmonary Function Test) · Thoracoscopy · Sleep
+              Studies · Pleural Aspiration · Intercostal Tube Drainage · Pleurodesis
             </div>
           </div>
         </div>
@@ -546,8 +536,8 @@ const SERVICES = [
   },
   {
     icon: Activity,
-    title: "EBUS",
-    desc: "Endobronchial ultrasound for precise mediastinal and lung staging.",
+    title: "Sleep Studies & OSA",
+    desc: "Diagnosis and management of snoring, sleep apnoea and sleep disorders.",
   },
   {
     icon: Syringe,
@@ -566,8 +556,8 @@ const SERVICES = [
   },
   {
     icon: ShieldCheck,
-    title: "Post-COVID Recovery",
-    desc: "Pulmonary rehabilitation for lasting respiratory well-being.",
+    title: "PFT & Respiratory Testing",
+    desc: "Pulmonary function tests and diagnostics for accurate assessment.",
   },
   {
     icon: Sparkles,
@@ -611,15 +601,15 @@ function Services() {
   );
 }
 
-/* ---------------- Clinic Section (Advance Pulmo Care) ---------------- */
+/* ---------------- Clinic Section (Dr Akhil Bansal Clinic) ---------------- */
 const APC_HOURS = [
-  ["Monday", "5:00 – 8:00 PM"],
-  ["Tuesday", "5:00 – 8:00 PM"],
-  ["Wednesday", "5:00 – 8:00 PM"],
-  ["Thursday", "5:00 – 8:00 PM"],
-  ["Friday", "5:00 – 8:00 PM"],
-  ["Saturday", "5:00 – 8:00 PM"],
-  ["Sunday", "6:00 – 8:00 PM"],
+  ["Monday", "1–2 PM, 5–6 PM"],
+  ["Tuesday", "1–2 PM, 5–6 PM"],
+  ["Wednesday", "1–2 PM, 5–6 PM"],
+  ["Thursday", "1–2 PM, 5–6 PM"],
+  ["Friday", "1–2 PM, 5–6 PM"],
+  ["Saturday", "1–2 PM, 5–6 PM"],
+  ["Sunday", "Closed"],
 ];
 
 function ClinicSection() {
@@ -630,10 +620,10 @@ function ClinicSection() {
         <div className="mx-auto max-w-3xl text-center">
           <SectionEyebrow center>Personal Clinic</SectionEyebrow>
           <h2 className="mt-3 font-display text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
-            <span className="gradient-text">Advance Pulmo Care</span> — Jagatpura, Jaipur.
+            <span className="gradient-text">Dr Akhil Bansal Clinic</span> — Pratap Nagar, Jaipur.
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Dr. Godara's own chest & interventional pulmonology clinic — a calm, focused OPD for
+            Dr. Akhil Bansal's own chest & respiratory clinic — a calm, focused OPD for
             consultations, follow-ups and second opinions.
           </p>
         </div>
@@ -651,10 +641,10 @@ function ClinicSection() {
                 </div>
                 <div>
                   <div className="font-display text-2xl font-semibold text-foreground">
-                    Advance Pulmo Care
+                    Dr Akhil Bansal Clinic
                   </div>
                   <div className="text-xs uppercase tracking-wider text-muted-foreground">
-                    Chest Physician · Interventional Pulmonologist
+                    Chest Physician · Respiratory & Sleep Medicine
                   </div>
                 </div>
               </div>
@@ -666,8 +656,8 @@ function ClinicSection() {
                   ))}
                 </div>
                 <div className="text-sm font-semibold text-foreground">
-                  4.9 ·{" "}
-                  <span className="text-muted-foreground font-medium">323 Google reviews</span>
+                  5.0 ·{" "}
+                  <span className="text-muted-foreground font-medium">413 Google reviews</span>
                 </div>
                 <a
                   href={GOOGLE_LISTING}
@@ -687,8 +677,8 @@ function ClinicSection() {
                   <div className="text-sm text-foreground">
                     <div className="font-semibold">Address</div>
                     <div className="text-muted-foreground">
-                      Ashadeep Kingscourt, S2–S3, near Jeerota, Jagatpura,
-                      <br /> Jaipur, Rajasthan 302022
+                      113/SP-12, Sector 11 Rd, near Govt Dispensary, Kumbha Marg,
+                      <br /> Sanganer, Sector 11, Pratap Nagar, Jaipur, Rajasthan 302033
                     </div>
                   </div>
                 </div>
@@ -732,7 +722,7 @@ function ClinicSection() {
                   onClick={() => (window.location.href = "#book")}
                   className="inline-flex items-center gap-2 rounded-full gradient-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow"
                 >
-                  <Calendar className="h-4 w-4" /> Book at Advance Pulmo Care
+                  <Calendar className="h-4 w-4" /> Book at Dr Akhil Bansal Clinic
                 </button>
                 <a
                   href={`tel:${APC_PHONE_TEL}`}
@@ -746,7 +736,7 @@ function ClinicSection() {
 
           <div className="overflow-hidden rounded-[2rem] border border-border shadow-elevated">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4567.943824605615!2d75.87164159999999!3d26.7888605!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db7735fd1bd7d%3A0xde3eb4620eae1e05!2sADVANCE%20PULMO%20CARE%2C%20Dr.%20Rakesh%20Godara%2C%20Chest%20physician%2C%20Interventional%20Pulmonologist!5e1!3m2!1sen!2sin!4v1783372310890!5m2!1sen!2sin"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8819.565199060095!2d75.8241315!3d26.8013633!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db7475a2f0035%3A0x10d709dc47f3cd7!2sDR.%20AKHIL%20BANSAL%20(Chest%20Specialist%2C%20Pulmonologist)!5e1!3m2!1sen!2sin!4v1783631817883!5m2!1sen!2sin"
               width="100%"
               height="100%"
               style={{ border: "0" }}
@@ -757,7 +747,7 @@ function ClinicSection() {
           </div>
         </div>
 
-        {/* Secondary — RBH */}
+        {/* Secondary — Metro MAS Hospital */}
         <div className="mt-6 rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-4">
@@ -769,20 +759,20 @@ function ClinicSection() {
                   Also consulting at
                 </div>
                 <div className="font-display text-xl font-semibold text-foreground">
-                  CK Birla Hospitals | RBH
+                  Metro MAS Hospital
                 </div>
                 <div className="text-sm text-muted-foreground">
-                  Gopalpura Bypass Road, near Triveni Flyover, Jaipur
+                  Shipra Path, near Technology Park, Mansarovar, Jaipur · Mon–Sat 10 AM – 5 PM
                 </div>
               </div>
             </div>
             <a
-              href={RBH_PROFILE}
+              href={HOSPITAL_PROFILE}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold text-primary hover:border-primary/30"
             >
-              View RBH Profile <ExternalLink className="h-3.5 w-3.5" />
+              View Metro Profile <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>
@@ -795,8 +785,8 @@ function ClinicSection() {
 const WHY = [
   {
     icon: Award,
-    title: "Internationally Trained",
-    desc: "Qualifications from India and Europe (ERS).",
+    title: "Critical Care Trained",
+    desc: "Intensive care training from Fortis Hospital, Jaipur.",
   },
   {
     icon: HeartPulse,
@@ -827,7 +817,7 @@ function WhyChoose() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <SectionEyebrow>Why Patients Choose Dr. Godara</SectionEyebrow>
+            <SectionEyebrow>Why Patients Choose Dr. Akhil Bansal</SectionEyebrow>
             <h2 className="mt-3 font-display text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
               A calm, clear path to <span className="gradient-text">better breathing.</span>
             </h2>
@@ -908,40 +898,40 @@ function Journey() {
 /* ---------------- Testimonials (Google reviews) ---------------- */
 const REVIEWS = [
   {
-    name: "Pratibha Bansal",
+    name: "Avinash Kulhar",
     source: "Google",
     stars: 5,
-    text: "Dr Godara is a very knowledgeable and excellent pulmonologist. The way he compiles every aspect of patient reports and medication is truly commendable.",
+    text: "Dr. Bansal is undoubtedly one of the finest pulmonologists. His approach to patient care is marked by keen attention, thorough clinical judgment, and a strong commitment to providing the best possible treatment. Beyond his medical expertise, he is exceptionally humble and approachable.",
   },
   {
-    name: "Tanmoy Das",
+    name: "Raghuraj Singh Ranawat",
     source: "Google",
     stars: 5,
-    text: "He treated my wife with utmost sincerity and friendliness. His years of international experience were a huge plus. I am forever in debt for his help.",
+    text: "A doctor is not someone who cures you physically but he is someone who cures you mentally as well. Dr. Akhil Bansal has both the qualities — he is very polite and is the best doctor for respiratory (asthma) related diseases.",
   },
   {
-    name: "Ankit Agrawal",
+    name: "Ankit Gupta",
     source: "Google",
     stars: 5,
-    text: "Very skilled and competent, with a sharp memory for minute details. He is friendly, makes the patient comfortable and explains everything clearly.",
+    text: "Dr. Akhil was super helpful in helping my aunt with her asthma condition. He was such an amazing listener and talks out the various treatment options, knows about the latest technologies etc. Highly highly recommended!",
   },
   {
-    name: "Abhinav Nathany",
+    name: "Yogendra Singh Parmar",
     source: "Google",
     stars: 5,
-    text: "Sir is very clear in diagnosis and medication. Very polite, understanding and fully dedicated. His advice really matters to avoid future complications.",
+    text: "Dr Akhil is one of the best doctors in the chest field. His line of treatment is systematic and his way of working is so different — he collects proper history of patients in a relaxed manner. He's an extremely humble and diligent professional.",
   },
   {
-    name: "Rajesh Meena",
+    name: "Rudra Plywood",
     source: "Google",
     stars: 5,
-    text: "One of the best pulmonologists in Jaipur. Explained my father's condition patiently and the treatment worked wonderfully. Highly recommended.",
+    text: "Highly experienced and dedicated to his profession. It was my fortune to get treatment for my father having a breathing problem. His treatment worked quickly. I wish him all the best.",
   },
   {
-    name: "Sunita Sharma",
+    name: "Ashish Banerjee",
     source: "Google",
     stars: 5,
-    text: "Calm, honest and genuinely caring. Never rushes the consultation and never prescribes unnecessary medicines. Grateful to have found him.",
+    text: "Greatness of Dr. Akhil Bansal lies in his simplicity. Very hardworking doctor. Treats every patient humanely. Explains and clears doubts associated with disease to patients as well as relatives. Connects with all age groups really well.",
   },
 ];
 
@@ -953,10 +943,10 @@ function Testimonials() {
           <div className="max-w-2xl">
             <SectionEyebrow>Real words from real patients.</SectionEyebrow>
             <h2 className="mt-3 font-display text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
-              <span className="gradient-text">4.9 ★ on Google</span> — trusted across Rajasthan.
+              <span className="gradient-text">5.0 ★ on Google</span> — trusted across Rajasthan.
             </h2>
             <p className="mt-3 text-sm text-muted-foreground">
-              All reviews are verified from Google Business (Advance Pulmo Care) and Practo.
+              All reviews are verified from Google Business (Dr Akhil Bansal Clinic).
             </p>
           </div>
           <a
@@ -965,7 +955,7 @@ function Testimonials() {
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-primary hover:border-primary/30"
           >
-            View all 323 reviews <ExternalLink className="h-3.5 w-3.5" />
+            View all 413 reviews <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </div>
 
@@ -1027,7 +1017,7 @@ function Gallery() {
     },
     {
       src: drAchievements,
-      alt: "Dr. Godara's Achievements",
+      alt: "Dr. Akhil Bansal's Achievements",
       cls: "",
     },
     {
@@ -1118,16 +1108,16 @@ const FAQS = [
     a: "Use the in-app booking form on this website (top-right or the Book section). You can also book on WhatsApp or by calling the clinic directly.",
   },
   {
-    q: "What are the clinic timings at Advance Pulmo Care?",
-    a: "Monday to Saturday, 5:00 PM to 8:00 PM. Sunday, 6:00 PM to 8:00 PM.",
+    q: "What are the clinic timings at Dr Akhil Bansal Clinic?",
+    a: "Monday to Saturday, 1:00 PM to 2:00 PM and 5:00 PM to 6:00 PM. Closed on Sunday.",
   },
   {
-    q: "Where is Advance Pulmo Care located?",
-    a: "Ashadeep Kingscourt, S2–S3, near Jeerota, Jagatpura, Jaipur, Rajasthan 302022.",
+    q: "Where is Dr Akhil Bansal Clinic located?",
+    a: "113/SP-12, Sector 11 Rd, near Govt Dispensary, Kumbha Marg, Sanganer, Sector 11, Pratap Nagar, Jaipur, Rajasthan 302033.",
   },
   {
-    q: "Does Dr. Godara also consult at RBH?",
-    a: "Yes — Dr. Godara is Sr. Consultant & Additional Director in Pulmonology at CK Birla Hospitals | RBH, Gopalpura, Jaipur.",
+    q: "Does Dr. Akhil Bansal also consult at a hospital?",
+    a: "Yes — Dr. Akhil Bansal is Consultant in Respiratory & Sleep Medicine at Metro MAS Hospital, Mansarovar, Jaipur (Mon–Sat, 10 AM to 5 PM).",
   },
   {
     q: "Do you accept walk-ins?",
@@ -1205,9 +1195,9 @@ function BookingSection() {
             </h2>
             <div className="mt-4 h-[3px] w-12 rounded-full bg-blue-500" />
             <p className="mt-6 max-w-md text-muted-foreground">
-              Take command of your lung health today. Dr. Godara provides dedicated OPD
-              consultations at <strong className="text-foreground">Advance Pulmo Care</strong>,
-              Jagatpura, and Rukmani Birla Hospital (RBH). Use this interactive system to find open
+              Take command of your lung health today. Dr. Akhil Bansal provides dedicated OPD
+              consultations at <strong className="text-foreground">Dr Akhil Bansal Clinic</strong>,
+              Pratap Nagar, and Metro MAS Hospital. Use this interactive system to find open
               diagnostic sessions.
             </p>
 
@@ -1216,7 +1206,7 @@ function BookingSection() {
                 <div className="text-sm font-bold">Need Direct Support?</div>
                 <p className="mt-2 text-sm text-slate-200">
                   If you are looking for direct status updates, emergency guidelines, or immediate
-                  booking coordination at Advance Pulmo Care, dial our coordinator directly:
+                  booking coordination at Dr Akhil Bansal Clinic, dial our coordinator directly:
                 </p>
                 <a
                   href={`tel:${APC_PHONE_TEL}`}
@@ -1248,42 +1238,12 @@ function Footer() {
             <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#0a1e36] text-white shadow-soft">
               <Stethoscope className="h-5 w-5" />
             </div>
-            <div className="font-display text-xl font-bold text-[#0a1e36]">Dr. Rakesh Godara</div>
+            <div className="font-display text-xl font-bold text-[#0a1e36]">Dr. Akhil Bansal</div>
           </div>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
-            Sr. Consultant Pulmonologist &amp; Additional Director at CK Birla Hospitals — RBH,
-            Jaipur. Providing advanced interventional respiratory care with compassion.
+            Consultant Pulmonologist in Respiratory &amp; Sleep Medicine at Metro MAS Hospital and
+            Dr Akhil Bansal Clinic, Jaipur. Providing advanced respiratory care with compassion.
           </p>
-          <div className="mt-6 flex gap-3">
-            {[
-              {
-                href: "https://www.linkedin.com/in/rakesh-godara-06a14377/",
-                label: "LinkedIn",
-                icon: Linkedin,
-              },
-              {
-                href: "https://www.instagram.com/godararakesh2021/",
-                label: "Instagram",
-                icon: Instagram,
-              },
-              {
-                href: "https://www.facebook.com/drgodarainterventionalpulmonology/",
-                label: "Facebook",
-                icon: Facebook,
-              },
-            ].map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={s.label}
-                className="grid h-10 w-10 place-items-center rounded-full border border-border bg-background text-muted-foreground transition hover:border-primary/40 hover:text-primary"
-              >
-                <s.icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
         </div>
 
         {/* Quick Links */}
@@ -1314,12 +1274,12 @@ function Footer() {
             </li>
             <li>
               <a
-                href={RBH_PROFILE}
+                href={HOSPITAL_PROFILE}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 hover:text-primary"
               >
-                RBH Profile <ExternalLink className="h-3 w-3" />
+                Metro Profile <ExternalLink className="h-3 w-3" />
               </a>
             </li>
           </ul>
@@ -1333,11 +1293,11 @@ function Footer() {
           <div className="mt-5 space-y-3 text-sm">
             <div className="flex items-center justify-between">
               <span className="text-muted-foreground">Mon – Sat</span>
-              <span className="font-bold text-[#0a1e36]">11:00 AM – 3:00 PM</span>
+              <span className="font-bold text-[#0a1e36]">1–2 PM, 5–6 PM</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-muted-foreground">Sunday</span>
-              <span className="font-bold text-[#0a1e36]">Emergency Only</span>
+              <span className="font-bold text-[#0a1e36]">Closed</span>
             </div>
           </div>
 
@@ -1357,8 +1317,7 @@ function Footer() {
 
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-muted-foreground sm:flex-row sm:px-8">
-          <div>© {new Date().getFullYear()} Dr. Rakesh Godara. All rights reserved.</div>
-          <div>Registration: 23258 — Rajasthan Medical Council, 2005</div>
+          <div>© {new Date().getFullYear()} Dr. Akhil Bansal. All rights reserved.</div>
         </div>
       </div>
     </footer>
