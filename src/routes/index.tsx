@@ -26,15 +26,13 @@ import {
   ExternalLink,
 } from "lucide-react";
 import doctorPortrait from "@/assets/dr-akhil-portrait.png";
-import clinicInterior from "@/assets/dr-akhil-clinic-interior.jpg";
 import consultation from "@/assets/dr-akhil-consultation.png";
-import equipment from "@/assets/dr-akhil-equipment.jpg";
-import reception from "@/assets/dr-akhil-reception.webp";
+import reception from "@/assets/dr-akhil-reception.png";
 import waitingArea from "@/assets/dr-akhil-waiting-area.webp";
 import heroBg from "@/assets/dr-akhil-hero-bg.jpg";
-import gettingReady from "@/assets/dr-akhil-clinic-video.mp4";
+import galleryPortrait from "@/assets/dr-akhil-portrait.webp";
 import drAchievements from "@/assets/dr-akhil-achievements.webp";
-import clinicBanner from "@/assets/dr-akhil-clinic-banner.webp";
+import clinicBanner from "@/assets/dr-akhil-clinic-banner1.avif";
 import {
   Dialog,
   DialogContent,
@@ -1005,9 +1003,8 @@ function Testimonials() {
 function Gallery() {
   const items = [
     {
-      src: gettingReady,
-      type: "video",
-      alt: "Getting ready for the Surgery",
+      src: galleryPortrait,
+      alt: "Dr. Akhil Bansal, Consultant Pulmonologist",
       cls: "lg:col-span-2 lg:row-span-3",
     },
     {
@@ -1017,7 +1014,7 @@ function Gallery() {
     },
     {
       src: drAchievements,
-      alt: "Dr. Akhil Bansal's Achievements",
+      alt: "Dr. Akhil Bansal's Achievement",
       cls: "",
     },
     {
@@ -1027,12 +1024,12 @@ function Gallery() {
     },
     {
       src: reception,
-      alt: "Reception",
+      alt: "Dr. Akhil Bansal's consultation room with examination desk and lung anatomy charts",
       cls: "",
     },
     {
       src: waitingArea,
-      alt: "Waiting Area",
+      alt: "Dr. Akhil Bansal performing a bronchoscopy procedure",
       cls: "",
     },
   ];
