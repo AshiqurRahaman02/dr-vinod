@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { doctorContent } from "@/lib/doctor-content";
 
 function NotFoundComponent() {
   return (
@@ -77,55 +78,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dr. Akhil Bansal — Pulmonologist & Respiratory & Sleep Medicine Specialist, Jaipur" },
-      {
-        name: "description",
-        content:
-          "Dr. Akhil Bansal — MBBS, MD Respiratory Medicine with intensive care training. 14+ years of expertise in pulmonology, bronchoscopy, sleep studies & critical care at Dr Akhil Bansal Clinic and Metro MAS Hospital, Jaipur.",
-      },
-      { name: "author", content: "Dr. Akhil Bansal" },
-      {
-        property: "og:title",
-        content:
-          "Dr. Akhil Bansal — Pulmonologist & Respiratory & Sleep Medicine Specialist, Jaipur",
-      },
-      {
-        property: "og:description",
-        content:
-          "Compassionate care. Accurate diagnosis. Better health. Book a consultation with one of Jaipur's leading pulmonologists.",
-      },
+      { title: doctorContent.seo.title },
+      { name: "description", content: doctorContent.seo.description },
+      { name: "author", content: doctorContent.seo.author },
+      { property: "og:title", content: doctorContent.seo.title },
+      { property: "og:description", content: doctorContent.seo.ogTagline },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:title",
-        content:
-          "Dr. Akhil Bansal — Pulmonologist & Respiratory & Sleep Medicine Specialist, Jaipur",
-      },
-      {
-        name: "description",
-        content:
-          "Dr. Akhil Bansal — MBBS, MD Respiratory Medicine with intensive care training. 14+ years of expertise in pulmonology, bronchoscopy, sleep studies & critical care at Dr Akhil Bansal Clinic and Metro MAS Hospital, Jaipur.",
-      },
-      {
-        property: "og:description",
-        content:
-          "Dr. Akhil Bansal — MBBS, MD Respiratory Medicine with intensive care training. 14+ years of expertise in pulmonology, bronchoscopy, sleep studies & critical care at Dr Akhil Bansal Clinic and Metro MAS Hospital, Jaipur.",
-      },
-      {
-        name: "twitter:description",
-        content:
-          "Dr. Akhil Bansal — MBBS, MD Respiratory Medicine with intensive care training. 14+ years of expertise in pulmonology, bronchoscopy, sleep studies & critical care at Dr Akhil Bansal Clinic and Metro MAS Hospital, Jaipur.",
-      },
-      {
-        property: "og:image",
-        content:
-          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/60f40ef0-52ed-44e2-aead-a67ba64a414c/id-preview-15f60f5d--93893c56-8b22-4cde-abfc-d0547cce6b37.lovable.app-1783194963499.png",
-      },
-      {
-        name: "twitter:image",
-        content:
-          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/60f40ef0-52ed-44e2-aead-a67ba64a414c/id-preview-15f60f5d--93893c56-8b22-4cde-abfc-d0547cce6b37.lovable.app-1783194963499.png",
-      },
+      { name: "twitter:title", content: doctorContent.seo.title },
+      { name: "description", content: doctorContent.seo.description },
+      { property: "og:description", content: doctorContent.seo.description },
+      { name: "twitter:description", content: doctorContent.seo.description },
+      { property: "og:image", content: doctorContent.seo.image },
+      { name: "twitter:image", content: doctorContent.seo.image },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
